@@ -10,6 +10,24 @@ smallest third   middle third  largest third
             25             60            191 
 Buchanan share of total votes: median county 0.40%, statewide 0.29%
 
+## 1b. Which transformation: residual SD against the mean (66 counties without Palm Beach)
+mean Buchanan votes:
+smallest third   middle third  largest third 
+            45            151            462 
+residual SD / mean (flat if SD is proportional to the mean: log Y):
+smallest third   middle third  largest third 
+          0.55           0.40           0.41 
+residual SD / sqrt(mean) (flat if variance is proportional to the mean: sqrt Y):
+smallest third   middle third  largest third 
+           3.7            4.9            8.9 
+slope of log|residual| on log fitted value: 0.89 (SE 0.18); 0.5 points to sqrt Y, 1 to log Y
+residual SD after sqrt (sqrt Y on sqrt X):
+smallest third   middle third  largest third 
+          1.69           2.20           4.21 
+residual SD after log (log Y on log X):
+smallest third   middle third  largest third 
+          0.52           0.39           0.40 
+
 ## 2. Three large counties drive the fit in levels
      county total_votes buchanan leverage_h cooks_d
        DADE      625449      560      0.265    1.99

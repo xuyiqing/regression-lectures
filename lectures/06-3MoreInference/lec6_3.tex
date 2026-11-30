@@ -360,11 +360,13 @@ $1/Y$ & $\sigma_i^2 \propto \mu_i^4$  \\
 \hline
 \end{tabular}
 \end{center}
-For example, if $\sigma_i^2 \propto \mu_i$, then by the Delta method,
+By the Delta method, $g(Y_i) \approx g(\mu_i) + g'(\mu_i)(Y_i - \mu_i)$ near the mean, so $\operatorname{var}(g(Y_i) \mid \X) \approx g'(\mu_i)^2 \sigma_i^2$.\\
+For example, if $\sigma_i^2 \propto \mu_i^2$, take $g = \log$, with $g'(\mu_i) = 1/\mu_i$:
 \[
-\operatorname{var}(\sqrt{Y_i} \mid \X)
-\approx \tfrac{1}{4\mu_i}\operatorname{var}(Y_i \mid \X) = const.
+\operatorname{var}(\log Y_i \mid \X)
+\approx \tfrac{1}{\mu_i^2}\operatorname{var}(Y_i \mid \X) = const.
 \]
+In Florida, the residual SD grows roughly in proportion to the mean ($\sigma_i^2 \propto \mu_i^2$): take $\log Y$, not $\sqrt{Y}$.
 \end{frame}
 
 

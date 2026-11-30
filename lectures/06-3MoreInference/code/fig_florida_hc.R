@@ -4,6 +4,8 @@
 # robust-SE output (fig_florida.R keeps the original slides' numbers):
 #   1. why the spread grows: Buchanan votes is a count, so the residual spread
 #      grows with county size (residual SD by thirds of total votes);
+#      1b (2026-11-29): the spread grows roughly in proportion to the mean, so
+#      the log row of the variance-stabilizing table fits, not the square root;
 #   2. three large counties (Miami-Dade, Broward, Palm Beach) drive the fit in
 #      levels: their share of all votes, their leverage h_ii (diagonal of the
 #      hat matrix P), and the slope with each left out;
@@ -48,6 +50,26 @@ print(round(tapply(resid(mod_pb), third[dta$name != "PALM BEACH"], sd)))
 cat(sprintf("Buchanan share of total votes: median county %.2f%%, statewide %.2f%%\n",
             100 * median(dta$buchanan00 / dta$TotalVotes00),
             100 * sum(dta$buchanan00) / sum(dta$TotalVotes00)))
+
+# Added 2026-11-29 for the last line of the slide "Variance Stabilizing Transformations":
+# which row of its table fits Florida (residual SD against mean Buchanan votes).
+cat("\n## 1b. Which transformation: residual SD against the mean (66 counties without Palm Beach)\n")
+third_pb <- third[dta$name != "PALM BEACH"]
+mean_pb <- tapply(nopb$buchanan00, third_pb, mean)
+sd_pb <- tapply(resid(mod_pb), third_pb, sd)
+cat("mean Buchanan votes:\n"); print(round(mean_pb))
+cat("residual SD / mean (flat if SD is proportional to the mean: log Y):\n"); print(round(sd_pb / mean_pb, 2))
+cat("residual SD / sqrt(mean) (flat if variance is proportional to the mean: sqrt Y):\n")
+print(round(sd_pb / sqrt(mean_pb), 1))
+stopifnot(all(fitted(mod_pb) > 0))
+sl <- summary(lm(log(abs(resid(mod_pb))) ~ log(fitted(mod_pb))))$coefficients
+cat(sprintf("slope of log|residual| on log fitted value: %.2f (SE %.2f); 0.5 points to sqrt Y, 1 to log Y\n",
+            sl[2, 1], sl[2, 2]))
+sd_by <- function(m) round(tapply(resid(m), third_pb, sd), 2)
+cat("residual SD after sqrt (sqrt Y on sqrt X):\n")
+print(sd_by(lm(sqrt(buchanan00) ~ sqrt(TotalVotes00), data = nopb)))
+cat("residual SD after log (log Y on log X):\n")
+print(sd_by(lm(log(buchanan00) ~ log(TotalVotes00), data = nopb)))
 
 cat("\n## 2. Three large counties drive the fit in levels\n")
 h <- hatvalues(mod1)
